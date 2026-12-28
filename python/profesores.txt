@@ -1,0 +1,5 @@
+7654, Rhadames, diplomados@gmail.com, Python, Programacion
+12333678, Juan Perez, juapere@gmail.com, Python, POO
+34567878, Mario Mario, correo@correo.com, JAVA, Bucles
+34568888, Mario Gonzales, correo@test.com, JAVA, Bucles
+11111111, Angela Rengifo, ren-ang@outlook.com, Python, FOR

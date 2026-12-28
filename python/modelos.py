@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 import math
 
 MAX_NOTAS = 3
+NOTA_MINIMA = 1.0
+NOTA_MAXIMA = 20.0
 
 
 def calcular_promedio(notas: list[float]) -> float:
@@ -165,12 +167,22 @@ class Alumno(Persona):
                 return i
         return None
 
-    def asignar_nota(self, indice: int, valor: float) -> float:
-        """Guarda la nota en la posición indicada y devuelve el valor anterior."""
+    def asignar_nota(
+        self, indice: int, valor: float, permitir_cero: bool = False
+    ) -> float:
+        """Guarda la nota (rango obligatorio 1-20) y devuelve el valor anterior."""
         if not 0 <= indice < MAX_NOTAS:
             raise IndexError(f"Índice inválido ({indice}). Use 0 a {MAX_NOTAS - 1}.")
+        nota = float(valor)
+        if not (NOTA_MINIMA <= nota <= NOTA_MAXIMA) and not (
+            permitir_cero and nota == 0.0
+        ):
+            raise ValueError(
+                f"La nota debe estar entre {formatear_numero(NOTA_MINIMA)} y "
+                f"{formatear_numero(NOTA_MAXIMA)}."
+            )
         anterior = self.__notas[indice]
-        self.__notas[indice] = float(valor)
+        self.__notas[indice] = nota
         return anterior
 
     def promedio_texto(self) -> str:

@@ -1,0 +1,27 @@
+=========================================
+REPORTE DE CERTIFICADOS PENDIENTES
+=========================================
+Total de graduandos en cola: 4
+
+1. [123456] CArlos CCivira
+   - Programa: Curso
+   - Promedio Final: 14.3
+   - Estatus: APROBADO
+
+2. [11133311] Antonio
+   - Programa: Curso
+   - Promedio Final: 15.3
+   - Estatus: APROBADO
+
+3. [22222222] Andres
+   - Programa: Curso
+   - Promedio Final: 14.3
+   - Estatus: APROBADO
+
+4. [09876543] hola
+   - Programa: Diplomado
+   - Promedio Final: 15.6
+   - Estatus: APROBADO
+
+=========================================
+* Fin del reporte - Generado por SGA-DO *

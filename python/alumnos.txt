@@ -1,0 +1,6 @@
+123456, CArlos CCivira, adb@gmai.com, Curso, 20, 9, 20
+11111111, pepe, pepe@outlook.com, Diplomado, 11, 11, 9
+11133311, Antonio, antoe@outlook.com, Curso, 11, 19, 16
+22222222, Andres, games@outlook.com, Curso, 9, 19, 15
+09876543, hola, hola@hola.com, Diplomado, 19, 12, 16
+333, pepe, pepe2@gmail.com, Bootcamp, 0, 0, 0

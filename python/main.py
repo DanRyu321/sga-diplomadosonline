@@ -1,5 +1,5 @@
 from gestor import GestorAcademico
-from modelos import MAX_NOTAS, PROGRAMAS, ProgramaAcademico, crear_programa, formatear_numero
+from modelos import MAX_NOTAS, NOTA_MINIMA, NOTA_MAXIMA, PROGRAMAS, ProgramaAcademico, crear_programa, formatear_numero
 
 ERROR_NUMERICO = "Error: Ingrese un valor numérico válido"
 
@@ -46,12 +46,12 @@ def leer_nota(mensaje: str) -> float | None:
             print(ERROR_NUMERICO)
             continue
 
-        # Permite registrar fuera de 0-20 con aviso para poder probar CP-02 (ej. teclear 45 y deshacer)
-        if not 0.0 <= nota <= 20.0:
+        if not (NOTA_MINIMA <= nota <= NOTA_MAXIMA):
             print(
-                f"[Advertencia] La nota {formatear_numero(nota)} está fuera del rango 0-20. "
-                "Puede revertirla usando la Opción 4 (Deshacer)."
+                f"Error: La nota debe estar obligatoriamente entre "
+                f"{formatear_numero(NOTA_MINIMA)} y {formatear_numero(NOTA_MAXIMA)}."
             )
+            continue
         return nota
 
 
@@ -133,7 +133,7 @@ def opcion_registrar_nota(gestor: GestorAcademico) -> None:
             return
         indice = eleccion - 1
 
-    valor = leer_nota(f"Calificación para Nota {indice + 1} (o 'cancelar'): ")
+    valor = leer_nota(f"Calificación para Nota {indice + 1} (1-20, o 'cancelar'): ")
     if valor is None:
         print("Operación cancelada.")
         return
@@ -145,7 +145,7 @@ def opcion_registrar_nota(gestor: GestorAcademico) -> None:
             f"{formatear_numero(accion.anterior)} -> {formatear_numero(accion.nuevo)}"
         )
         print(f"Estado actualizado: {actualizado}")
-    except (LookupError, IndexError) as exc:
+    except (LookupError, IndexError, ValueError) as exc:
         print(f"\nError: {exc}")
 
 

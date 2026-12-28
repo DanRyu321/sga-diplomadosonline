@@ -137,7 +137,7 @@ class GestorAcademico:
         alumno = self.buscar_alumno(accion.cedula)
         if alumno is None:
             raise LookupError(f"El alumno '{accion.cedula}' ya no está en alumnos.txt.")
-        alumno.asignar_nota(accion.indice, accion.anterior)
+        alumno.asignar_nota(accion.indice, accion.anterior, permitir_cero=True)
         self.__repo.guardar_alumnos(self.__alumnos)
         return accion
 
